@@ -169,8 +169,33 @@ def reject_request(db_file, number):
 
 
 def all_students(db_file):
-    """Return all student records for staff review."""
+    """All student records for staff review."""
     return query_all(
         db_file,
         "SELECT * FROM students ORDER BY student_id",
+    )
+
+
+def students_by_major(db_file):
+    """How many students are enrolled in each major?"""
+    sql = (
+        "SELECT major, COUNT(*) AS students FROM students GROUP BY major ORDER BY major"
+    )
+    return query_all(db_file, sql)
+
+
+def update_student_gpa(db_file, student_id, gpa):
+    """Update the GPA of a selected student."""
+    change(
+        db_file,
+        "UPDATE students SET gpa = ? WHERE student_id = ?",
+        (gpa, student_id),
+    )
+
+
+def student_names(db_file):
+    """Return student IDs and names for the staff dropdown."""
+    return query_all(
+        db_file,
+        "SELECT student_id, name FROM students ORDER BY name",
     )

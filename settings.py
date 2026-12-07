@@ -3,6 +3,7 @@
 
 DB_FILE = "advising.db"
 STUDENT_ID = "S101"
+MODEL_NAME = "granite4.1:3b"
 
 INSTRUCTIONS = """You are an AI Academic Advising Assistant.
 

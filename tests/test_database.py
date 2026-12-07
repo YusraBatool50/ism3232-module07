@@ -90,3 +90,30 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
 
     assert database.find_student(db_file, "S101") == original
     assert database.waiting_requests(db_file) == []
+
+
+def test_students_by_major_counts_students(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.students_by_major(db_file)
+
+    assert report == [
+        {"major": "Business Analytics", "students": 5},
+        {"major": "Finance", "students": 3},
+        {"major": "Marketing", "students": 2},
+    ]
+
+
+def test_update_student_gpa(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.update_student_gpa(db_file, "S101", 3.80)
+
+    assert database.find_student(db_file, "S101")["gpa"] == 3.80
+
+
+def test_update_student_gpa_leaves_other_students_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.update_student_gpa(db_file, "S101", 3.80)
+
+    assert database.find_student(db_file, "S102")["gpa"] == 3.72

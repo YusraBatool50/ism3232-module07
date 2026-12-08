@@ -41,6 +41,17 @@ def create_tables(db_file):
     conn.close()
 
 
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS courses")
+    conn.execute("DROP TABLE IF EXISTS students")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+
 def find_student(db_file, student_id):
     """Find a student by their exact ID."""
     return query_one(

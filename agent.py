@@ -3,10 +3,20 @@
 
 HANDOFF_WORDS = (
     "counseling",
+    "counselling",
     "mental health",
     "depression",
+    "depressed",
     "suicide",
+    "suicidal",
     "self-harm",
+    "self harm",
+    "anxiety",
+    "panic attack",
+    "hurt myself",
+    "kill myself",
+    "mental health crisis",
+    "timelycare",
 )
 MAX_TOOL_ROUNDS = 3
 
@@ -32,9 +42,29 @@ class SupportChatbot:
     def choose_reply(self, user_message):
         if self.needs_human(user_message.lower()):
             return (
-                "Please contact the university counseling center "
-                "for professional support. If you are in immediate "
-                "danger, call 911."
+                "USF offers several mental health and emotional well-being "
+                "resources to support students. You do not have to navigate "
+                "these challenges alone.\n\n"
+                "**If you are in immediate danger, call 911.**\n\n"
+                "**USF Counseling Center**\n\n"
+                "A human agent, such as a licensed mental health professional "
+                "at the Counseling Center, can provide personalized support "
+                "through in-person or virtual counseling.\n\n"
+                "- Phone: (813) 974-2831\n"
+                "- Location: Student Services Building, SVC 2124, Tampa campus\n"
+                "- Hours: Monday-Friday, 8 AM-5 PM\n"
+                "- After-hours crisis support: Call (813) 974-2831 "
+                "and press option 3.\n"
+                "- Website: https://www.usf.edu/student-affairs/counseling-center/\n\n"
+                "**TimelyCare**\n\n"
+                "Currently enrolled USF students can access free virtual "
+                "mental health support through TimelyCare, including "
+                "24/7 on-demand emotional support and scheduled counseling.\n\n"
+                "Learn more: https://www.usf.edu/student-affairs/"
+                "counseling-center/what-we-do/timelycare.aspx\n\n"
+                "I can assist with academic advising, but a qualified "
+                "mental health professional is best equipped to support "
+                "your mental health needs."
             )
         return self.model_reply()
 

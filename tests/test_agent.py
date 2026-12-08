@@ -53,7 +53,9 @@ def test_mental_health_handoff_happens_before_model(tmp_path):
 
     reply = bot.respond("I need mental health counseling.")
 
-    assert "university counseling center" in reply
+    assert "USF Counseling Center" in reply
+    assert "human agent" in reply
+    assert "911" in reply
     assert model.calls == 0
 
 

@@ -4,6 +4,7 @@
 from ollama import ResponseError, chat
 
 MAX_MESSAGES = 20
+MODEL_OPTIONS = {"num_ctx": 2048}
 
 
 class OllamaModel:
@@ -18,7 +19,11 @@ class OllamaModel:
         messages = [{"role": "system", "content": instructions}]
         messages = messages + history
         try:
-            response = chat(model=self.model_name, messages=messages)
+            response = chat(
+                model=self.model_name,
+                messages=messages,
+                options=MODEL_OPTIONS,
+            )
         except ConnectionError:
             return None
         except ResponseError:
@@ -34,7 +39,12 @@ class OllamaModel:
             else:
                 messages.append(message)
         try:
-            response = chat(model=self.model_name, messages=messages, tools=tools)
+            response = chat(
+                model=self.model_name,
+                messages=messages,
+                tools=tools,
+                options=MODEL_OPTIONS,
+            )
         except ConnectionError:
             return None
         except ResponseError:
